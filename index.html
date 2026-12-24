@@ -861,6 +861,8 @@
                 const sentMessage = form.querySelector('.sent-message');
                 form.addEventListener('submit', async (event) => {
                   event.preventDefault();
+                  const submittedAt = form.querySelector('#lead-submitted-at');
+                  if (submittedAt) submittedAt.value = new Date().toISOString();
                   const submitButton = form.querySelector('button[type="submit"]');
                   if (submitButton) submitButton.disabled = true;
                   loading.style.display = 'block';
