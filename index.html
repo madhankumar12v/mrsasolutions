@@ -80,6 +80,21 @@
     @media(max-width:767px){.hero{padding:55px 0 45px}.hero h1{letter-spacing:-1px}.hero-actions a{width:100%;text-align:center}.hero-img img{max-height:300px}.case-card img{height:190px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
+  <!-- Google Analytics 4: add your real Measurement ID (G-XXXXXXXXXX) below after creating a GA4 property. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+    (function(){
+      var measurementId = '';
+      if (!/^G-[A-Z0-9]+$/.test(measurementId)) return;
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+      document.head.appendChild(script);
+      window.gtag('js', new Date());
+      window.gtag('config', measurementId);
+    })();
+  </script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -818,7 +833,7 @@
                     });
                     if (!response.ok) throw new Error('Message could not be sent. Please try WhatsApp or email.');
                     sentMessage.style.display = 'block';
-                    if (window.dataLayer) window.dataLayer.push({event:'generate_lead', lead_service: form.elements.service.value});
+                    if (window.gtag) window.gtag('event','generate_lead',{service:form.elements.service.value});
                     form.reset();
                   } catch (error) {
                     errorMessage.textContent = error.message || 'Network error. Please try WhatsApp or email.';
@@ -847,7 +862,7 @@
                 if (referrer) referrer.value = document.referrer || 'Direct';
                 document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
                   link.addEventListener('click', () => {
-                    if (window.dataLayer) window.dataLayer.push({event:'whatsapp_click', link_url:link.href});
+                    if (window.gtag) window.gtag('event','whatsapp_click',{link_url:link.href});
                   });
                 });
               })();
@@ -904,6 +919,7 @@
             <li><i class="bi bi-chevron-right"></i> <a href="#pricing">Pricing</a></li>
             <li><i class="bi bi-chevron-right"></i> <a href="#portfolio">Portfolio</a></li>
             <li><i class="bi bi-chevron-right"></i> <a href="#contact">Contact us</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="privacy-policy.html">Privacy Policy</a></li>
           </ul>
         </div>
 
